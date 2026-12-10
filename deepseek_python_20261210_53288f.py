@@ -12,6 +12,7 @@ import threading
 import winreg
 import urllib.request
 import webbrowser
+import asyncio
 
 # ─── 1. BOOTSTRAPPER (SETUP & PERSISTENCE) ───────────────────────────────────
 
@@ -173,7 +174,6 @@ async def on_message(message):
         # ─── NEW COMMANDS ────────────────────────────────────────────────────
 
         elif cmd == "notify":
-            # Pops up a native Windows message box in the center of the screen
             ctypes.windll.user32.MessageBoxW(0, args, "System Notification", 0x40 | 0x0) 
             await ch.send(f"Sent notification: {args}")
 
@@ -229,5 +229,4 @@ async def on_message(message):
         await ch.send(f"Error: {e}")
 
 if __name__ == "__main__":
-    import asyncio
     bot.run(TOKEN)
